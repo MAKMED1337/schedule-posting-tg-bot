@@ -1,0 +1,32 @@
+[project]
+name = "poster-bot"
+requires-python = ">=3.14"
+version = "0.1.0"
+description = ""
+authors = [
+    { name = "Eduard Tykhoniuk", email = "eduard.tykhoniuk@shitpost.monster" },
+]
+
+dependencies = [
+    "pydantic-settings>=2.12.0",
+    "python-telegram-bot>=22.6",
+    "sqlalchemy[aiosqlite]>=2.0.46",
+    "sqlmodel>=0.0.32",
+]
+
+[dependency-groups]
+dev = ["mypy[faster-cache]>=1.19.1"]
+
+[project.scripts]
+app = "controller.bot:main"
+
+[build-system]
+requires = ["setuptools"]
+
+[tool.mypy]
+strict = true
+allow_redefinition = true
+allow_redefinition_new = true
+local_partial_types = true
+follow_untyped_imports = true
+plugins = ["pydantic.mypy"]

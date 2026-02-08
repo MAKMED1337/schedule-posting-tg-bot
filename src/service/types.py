@@ -1,0 +1,1 @@
+type Identifier = str | int
