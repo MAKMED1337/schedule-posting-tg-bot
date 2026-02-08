@@ -41,4 +41,4 @@ flake8-annotations.mypy-init-return = true
 flake8-builtins.builtins-ignorelist = ["id", "type", "all"]
 
 [lint.per-file-ignores]
-"embedder/cli.py" = ["T201"]
+"test/*" = ["S101"]

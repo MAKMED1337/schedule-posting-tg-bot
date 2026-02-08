@@ -78,7 +78,7 @@ async def get_request_root(bot: Bot, db: AsyncSession) -> RequestRoot:
 
     poster = Poster(admin_id, forward_settings.channel, bot)
     admin_log = AdminLog(admin_id, bot)
-    return RequestRoot(forward_settings.admin, forward_settings.channel, post_collection, poster, admin_log)
+    return RequestRoot(post_collection, poster, admin_log)
 
 
 def get_permissions_user(message: Message) -> User | None:
@@ -98,7 +98,7 @@ async def on_post(update: Update, _: ContextTypes.DEFAULT_TYPE, db: AsyncSession
 
     logger.info('Post requested')
     request_root = await get_request_root(update.get_bot(), db)
-    await request_root.do_post()
+    await request_root.post()
 
 
 @inject_db
